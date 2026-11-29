@@ -521,6 +521,7 @@ async function input(m, user) {
     }
     case 'a_te': {
       let v = text;
+      if ((d.field === 'title_ar' || d.field === 'title_ru') && text === '-') v = null;
       if (d.field === 'reward') { v = num(text); if (!isFinite(v) || v < 0) return bad('Send a valid number.'); }
       if (d.field === 'reset_hours') {
         if (/^global$/i.test(text)) v = null;
