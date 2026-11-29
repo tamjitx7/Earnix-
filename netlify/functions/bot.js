@@ -305,7 +305,7 @@ async function showTasks(chat, user, mid) {
   let text = t(l, 'tasksTitle', { total: tasks.length, done: doneN, remaining: open.length, earned: fmt(earned), next: next !== null ? '\n' + t(l, 'tasksNext', { time: dur(next / 1000) }) : '' });
   if (!open.length) text += '\n\n' + t(l, 'tasksNone');
   const kb = open.map((tk) => [
-    ubtn(`{{${taskIcon(tk)}}} ${cleanTitle(tk.title)} (+$${tk.reward})`, taskUrl(tk, user.id), 'primary'),
+    ubtn(`{{${taskIcon(tk)}}} ${cleanTitle(locTitle(tk, l))} (+$${tk.reward})`, taskUrl(tk, user.id), 'primary'),
     btn(t(l, 'check'), `chk:${tk.id}`, 'success')
   ]);
   return show(chat, mid, text, kb);
