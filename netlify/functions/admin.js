@@ -133,7 +133,8 @@ async function taskCard(c, mid, id) {
   const byClick = !(tk.type === 'channel' && tk.chat_id);
   const rows = [
     [btn(tk.active ? '⏸ Turn off' : '▶️ Turn on', `a:tt:${id}`, tk.active ? undefined : 'success')],
-    [btn('✏️ Title', `a:te:title:${id}`), btn('{{pin}} Link', `a:te:link:${id}`)],
+    [btn('✏️ Title EN', `a:te:title:${id}`), btn('✏️ AR', `a:te:title_ar:${id}`), btn('✏️ RU', `a:te:title_ru:${id}`)],
+    [btn('{{pin}} Link', `a:te:link:${id}`)],
     [btn('{{money}} Reward', `a:te:reward:${id}`), btn('{{time}} Reset', `a:te:reset_hours:${id}`)],
     ...(tk.type === 'channel' ? [[btn('{{telegram}} Channel', `a:te:chat_id:${id}`)]] : []),
     [btn('{{trash}} Delete', `a:td:${id}`, 'danger')],
