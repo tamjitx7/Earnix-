@@ -250,7 +250,11 @@ async function onMessage(m) {
 // ---------- Profile / Balance / Referral ----------
 async function showProfile(chat, user, mid) {
   const l = user.lang;
-  return show(chat, mid, t(l, 'profile', { name: esc(nm(user)), id: user.id, balance: fmt(user.balance), earned: fmt(user.total_earned), withdrawn: fmt(user.total_withdrawn) }), [
+  return show(chat, mid, t(l, 'profile', {
+    name: esc(nm(user)), username: user.username ? '@' + esc(user.username) : '-', id: user.id,
+    joined: user.created_at ? String(user.created_at).slice(0, 10) : '-',
+    balance: fmt(user.balance), earned: fmt(user.total_earned), withdrawn: fmt(user.total_withdrawn)
+  }), [
     [btn(t(l, 'btn_bal'), 'pf:bal', 'primary'), btn(t(l, 'btn_ref'), 'pf:ref', 'success')]
   ]);
 }
