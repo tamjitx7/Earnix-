@@ -141,7 +141,7 @@ async function taskCard(c, mid, id) {
     [btn('⬅️ Back', 'a:t')]
   ];
   return show(c, mid,
-    `{{${taskIcon(tk)}}} Task #${id}\n\nType: ${tk.type}\nTitle: ${tk.title}\nLink: ${tk.link}\n${tk.type === 'channel' ? `Channel: ${tk.chat_id || '-'}\n` : ''}Reward: $${tk.reward}\nReset: ${resetTxt(tk)}\nVerify: ${byClick ? ((S('task_click_required') ?? 'on') === 'off' ? 'none (Check = reward)' : `link click + ${S('task_min_seconds') ?? 10}s wait`) : 'channel membership'}\nStatus: ${tk.active ? 'active' : 'off'}${tk.owner_id ? `\nUser order by ${tk.owner_id}: ${tk.completions}/${tk.max_completions} (${tk.status})` : ''}\nLink clicks: ${clicks} · Completed by: ${done} users`, rows);
+    `{{${taskIcon(tk)}}} Task #${id}\n\nType: ${tk.type}\nTitle: ${tk.title}\nTitle AR: ${tk.title_ar || '- (shows English)'}\nTitle RU: ${tk.title_ru || '- (shows English)'}\nLink: ${tk.link}\n${tk.type === 'channel' ? `Channel: ${tk.chat_id || '-'}\n` : ''}Reward: $${tk.reward}\nReset: ${resetTxt(tk)}\nVerify: ${byClick ? ((S('task_click_required') ?? 'on') === 'off' ? 'none (Check = reward)' : `link click + ${S('task_min_seconds') ?? 10}s wait`) : 'channel membership'}\nStatus: ${tk.active ? 'active' : 'off'}${tk.owner_id ? `\nUser order by ${tk.owner_id}: ${tk.completions}/${tk.max_completions} (${tk.status})` : ''}\nLink clicks: ${clicks} · Completed by: ${done} users`, rows);
 }
 
 // ----- Force-join gates -----
