@@ -158,7 +158,7 @@ async function gateCard(c, mid, id) {
   if (!g) return show(c, mid, '{{warn}} Not found', [[btn('⬅️ Back', 'a:g')]]);
   const note = g.slot === 'folder' ? '\n\n{{info}} Telegram folders cannot be checked directly. Put the Chat ID of ONE channel inside the folder.' : '';
   return show(c, mid,
-    `{{${slotIcon(g)}}} ${g.title}\n\nLink: ${g.link || '-'}\nChat ID: ${g.chat_id || '- (not verified!)'}\nStatus: ${g.active ? 'ON' : 'OFF'}${note}`,
+    `{{${slotIcon(g)}}} ${g.title}\nAR: ${g.title_ar || '-'} · RU: ${g.title_ru || '-'}\n\nLink: ${g.link || '-'}\nChat ID: ${g.chat_id || '- (not verified!)'}\nStatus: ${g.active ? 'ON' : 'OFF'}${note}`,
     [
       [btn(g.active ? '⏸ Turn off' : '▶️ Turn on', `a:gg:${id}`, g.active ? undefined : 'success')],
       [btn('✏️ Title EN', `a:ge:title:${id}`), btn('✏️ AR', `a:ge:title_ar:${id}`), btn('✏️ RU', `a:ge:title_ru:${id}`)],
