@@ -350,7 +350,7 @@ async function cb(q, user, path) {
       return gateCard(c, mid, Number(a1));
     }
     case 'ge':
-      if (!['title', 'link', 'chat_id'].includes(a1)) return;
+      if (!['title', 'title_ar', 'title_ru', 'link', 'chat_id'].includes(a1)) return;
       return ask('a_ge', { field: a1, id: Number(a2) }, `✏️ Send the new ${a1 === 'chat_id' ? 'Chat ID (@channelusername or -100...)' : a1}\n(send "-" to clear)`);
     case 'gd': return show(c, mid, '{{trash}} Delete this channel?', [[btn('{{verified}} Yes, delete', `a:gdy:${a1}`, 'danger'), btn('{{cancel}} Cancel', `a:g:${a1}`)]]);
     case 'gdy': await sb.from('gates').delete().eq('id', Number(a1)); return gateList(c, mid);
