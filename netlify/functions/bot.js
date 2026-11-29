@@ -1,5 +1,5 @@
 const C = require('./core');
-const { sb, tg, send, sendRaw, editRaw, ack, show, t, S, btn, ubtn, mkBtn, norm, dur, fmt, cleanTitle, setState, loadCache, isAdmin, BOT_USERNAME, ADMINS, getGates, gateKb, missingGates, trackUrl, DEFAULT_TIERS, parseTiers, refReward, tierLines, creditReferral } = C;
+const { sb, tg, send, sendRaw, editRaw, ack, show, t, S, btn, ubtn, mkBtn, norm, dur, fmt, cleanTitle, locTitle, setState, loadCache, isAdmin, BOT_USERNAME, ADMINS, getGates, gateKb, missingGates, trackUrl, DEFAULT_TIERS, parseTiers, refReward, tierLines, creditReferral } = C;
 const { EM, fx, plain, parseBtn, taskIcon } = require('./emoji');
 const { T, NAMES, LANGS } = require('./i18n');
 const admin = require('./admin');
