@@ -342,7 +342,7 @@ async function onCallback(q) {
   if (d === 'gate:chk') {
     const gates = await getGates();
     const miss = await missingGates(user.id, gates);
-    if (miss.length) return A(t(l, 'gateMissing', { list: miss.map((g) => g.title).join(', ') }));
+    if (miss.length) return A(t(l, 'gateMissing', { list: miss.map((g) => locTitle(g, l)).join(', ') }));
     await A();
     await passGate(user);
     await tg('deleteMessage', { chat_id: chat, message_id: mid });
