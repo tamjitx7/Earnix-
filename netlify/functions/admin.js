@@ -161,7 +161,8 @@ async function gateCard(c, mid, id) {
     `{{${slotIcon(g)}}} ${g.title}\n\nLink: ${g.link || '-'}\nChat ID: ${g.chat_id || '- (not verified!)'}\nStatus: ${g.active ? 'ON' : 'OFF'}${note}`,
     [
       [btn(g.active ? '⏸ Turn off' : '▶️ Turn on', `a:gg:${id}`, g.active ? undefined : 'success')],
-      [btn('✏️ Title', `a:ge:title:${id}`), btn('{{pin}} Link', `a:ge:link:${id}`)],
+      [btn('✏️ Title EN', `a:ge:title:${id}`), btn('✏️ AR', `a:ge:title_ar:${id}`), btn('✏️ RU', `a:ge:title_ru:${id}`)],
+      [btn('{{pin}} Link', `a:ge:link:${id}`)],
       [btn('{{telegram}} Chat ID', `a:ge:chat_id:${id}`), btn('🧪 Test', `a:gt:${id}`, 'primary')],
       [btn('{{trash}} Delete', `a:gd:${id}`, 'danger')],
       [btn('⬅️ Back', 'a:g')]
