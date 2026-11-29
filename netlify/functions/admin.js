@@ -116,8 +116,7 @@ async function stats(c, mid) {
 
 // ----- Tasks -----
 const resetTxt = (tk) => (tk.reset_hours === null || tk.reset_hours === undefined ? `global (${S('task_reset_hours') ?? 24}h)` : tk.reset_hours === 0 ? 'one-time' : `${tk.reset_hours}h`);
-const TASK_FIELDS = { title: 'title', link: 'link', reward: 'reward (USDT)', chat_id: 'channel (@username)', reset_hours: 'reset hours' };
-
+const TASK_FIELDS = { title: 'title (English)', title_ar: 'Arabic title ("-" to clear)', title_ru: 'Russian title ("-" to clear)', link: 'link', reward: 'reward (USDT)', chat_id: 'channel (@username)', reset_hours: 'reset hours' };
 async function taskList(c, mid) {
   const { data } = await sb.from('tasks').select('*').order('id');
   const rows = (data || []).map((tk) => [btn(`{{${taskIcon(tk)}}} ${tk.active ? '' : '(off) '}#${tk.id} ${cleanTitle(tk.title).slice(0, 28)} ($${tk.reward})`, `a:t:${tk.id}`)]);
