@@ -8,10 +8,10 @@ Object.assign(T, {
   btn_profile: { vars: '', en: '{{profile}} Profile', ar: '{{profile}} الملف الشخصي', ru: '{{profile}} Профиль' },
   btn_live: { vars: '', en: '{{support}} Live chat', ar: '{{support}} دردشة مباشرة', ru: '{{support}} Живой чат' },
   profile: {
-    vars: '%name% %id% %balance% %earned% %withdrawn%',
-    en: '{{profile}} Your Profile\n\n{{profile}} Name: %name%\n{{pin}} ID: %id%\n{{wallet}} Balance: $%balance% USDT\n\nChoose an option below.',
-    ar: '{{profile}} ملفك الشخصي\n\n{{profile}} الاسم: %name%\n{{pin}} المعرّف: %id%\n{{wallet}} الرصيد: $%balance% USDT\n\nاختر من الخيارات أدناه.',
-    ru: '{{profile}} Ваш профиль\n\n{{profile}} Имя: %name%\n{{pin}} ID: %id%\n{{wallet}} Баланс: $%balance% USDT\n\nВыберите пункт ниже.'
+    vars: '%name% %username% %id% %joined% %balance% %earned% %withdrawn%',
+    en: '{{profile}} Your Profile\n\n{{e:5778145208411624388:👤}} Name: %name%\n{{e:5451715126841333904:📧}} Username: %username%\n{{e:5841276284155467413:🆔}} User ID: %id%\n{{e:5274055917766202507:📅}} Joined Date: %joined%\n\nChoose an option below 👇',
+    ar: '{{profile}} ملفك الشخصي\n\n{{e:5778145208411624388:👤}} الاسم: %name%\n{{e:5451715126841333904:📧}} اسم المستخدم: %username%\n{{e:5841276284155467413:🆔}} المعرّف: %id%\n{{e:5274055917766202507:📅}} تاريخ الانضمام: %joined%\n\nاختر من الخيارات أدناه 👇',
+    ru: '{{profile}} Ваш профиль\n\n{{e:5778145208411624388:👤}} Имя: %name%\n{{e:5451715126841333904:📧}} Имя пользователя: %username%\n{{e:5841276284155467413:🆔}} ID пользователя: %id%\n{{e:5274055917766202507:📅}} Дата регистрации: %joined%\n\nВыберите пункт ниже 👇'
   },
   lvIntro: {
     vars: '%price% %balance%',
