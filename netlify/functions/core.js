@@ -111,6 +111,8 @@ const ubtn = (text, url, style) => mkBtn(text, { url }, style);
 const norm = (s) => String(s).replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 const fmt = (n) => Number(n).toFixed(4);
 const cleanTitle = (s) => String(s).replace(/^[^\p{L}\p{N}]+/u, '');
+// Task / gate title user er language e (title_ar, title_ru), na thakle English (title)
+const locTitle = (row, lang) => (lang && row['title_' + lang]) || row.title;
 const setState = (id, state, data = null) => sb.from('users').update({ state, state_data: data }).eq('id', id);
 const countOf = async (q) => (await q).count || 0;
 function dur(sec) {
@@ -171,7 +173,7 @@ async function getGates(all) {
 }
 const gateLink = (g) => g.link || (g.chat_id && String(g.chat_id).startsWith('@') ? `https://t.me/${String(g.chat_id).slice(1)}` : null);
 function gateKb(l, gates) {
-  const rows = gates.filter(gateLink).map((g) => [ubtn(`{{${slotIcon(g)}}} ${g.title}`, gateLink(g), 'primary')]);
+  const rows = gates.filter(gateLink).map((g) => [ubtn(`{{${slotIcon(g)}}} ${locTitle(g, l)}`, gateLink(g), 'primary')]);
   rows.push([btn(t(l, 'gateContinue'), 'gate:chk', 'success')]);
   return { inline_keyboard: rows };
 }
@@ -190,7 +192,7 @@ async function missingGates(uid, gates) {
 module.exports = {
   sb, API, ADMINS, BOT_USERNAME, isAdmin, tg, send, sendRaw, edit, editRaw, ack, show,
   loadCache, S, setSetting, setText, delText, hasText, rawText, t,
-  mkBtn, btn, ubtn, norm, fmt, cleanTitle, setState, countOf, dur,
+  mkBtn, btn, ubtn, norm, fmt, cleanTitle, locTitle, setState, countOf, dur,
   DEFAULT_TIERS, parseTiers, refReward, tierLines, creditReferral,
   getGates, gateLink, gateKb, missingGates, signClick, trackUrl
 };
