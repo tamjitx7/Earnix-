@@ -386,22 +386,10 @@ async function onCallback(q) {
   // Add Task / Deposit flow
   if (d.startsWith('ad:')) return ads.cb(q, user, d.slice(3));
 
-  if (d === 'wd') {
-    await A();
-    if (S('withdraw_enabled') === 'off') return send(chat, t(l, 'wdOff'));
-    if (await recheckGate(chat, user, adm)) return;
-    const min = Number(S('min_withdraw') || 0);
-    if (Number(user.balance) < min || Number(user.balance) <= 0) return send(chat, t(l, 'insufficient', { balance: fmt(user.balance), min: fmt(min) }));
-    const left = await cooldownLeft(user.id);
-    if (left > 0) return send(chat, limitMsg(l, 'cooldown', left));
-    const dl = await dailyLeft(user.id);
-    if (dl > 0) return send(chat, limitMsg(l, 'daily', dl));
-    if (!user.device_verified) {
-      return send(chat, t(l, 'verifyNeeded'), { reply_markup: { inline_keyboard: [[mkBtn(t(l, 'verifyBtn'), { web_app: { url: `${process.env.SITE_URL}/verify.html?lang=${l}` } }, 'primary')]] } });
-    }
-    await setState(user.id, 'w_uid');
-    return send(chat, t(l, 'sendUid'));
-  }
+  // Story step (name tag + story share), withdraw er device verify er age
+  if (d.startsWith('sp:')) return story.cb(q, user, d.slice(3), () => beginWithdraw(chat, user, adm));
+
+  if (d === 'wd') { await A(); return beginWithdraw(chat, user, adm); }
   if (d === 'wx') { await A(); await setState(user.id, null); return send(chat, t(l, 'cancelled')); }
   if (d === 'wc') {
     await A();
