@@ -155,7 +155,24 @@ async function dailyLeft(uid) {
 const limitMsg = (l, key, left) => (key === 'daily'
   ? t(l, 'wdDaily', { max: S('withdraw_daily_max') ?? 3, time: dur(left) })
   : t(l, 'cooldown', { time: dur(left), hours: S('withdraw_cooldown_hours') ?? 6 }));
-
+// Withdraw shuru: shob check, tarpor Story step, tarpor device verify
+async function beginWithdraw(chat, user, adm) {
+  const l = user.lang;
+  if (S('withdraw_enabled') === 'off') return send(chat, t(l, 'wdOff'));
+  if (await recheckGate(chat, user, adm)) return;
+  const min = Number(S('min_withdraw') || 0);
+  if (Number(user.balance) < min || Number(user.balance) <= 0) return send(chat, t(l, 'insufficient', { balance: fmt(user.balance), min: fmt(min) }));
+  const left = await cooldownLeft(user.id);
+  if (left > 0) return send(chat, limitMsg(l, 'cooldown', left));
+  const dl = await dailyLeft(user.id);
+  if (dl > 0) return send(chat, limitMsg(l, 'daily', dl));
+  if (await story.gate(chat, user)) return; // [Earnix] name tag + story share
+  if (!user.device_verified) {
+    return send(chat, t(l, 'verifyNeeded'), { reply_markup: { inline_keyboard: [[mkBtn(t(l, 'verifyBtn'), { web_app: { url: `${process.env.SITE_URL}/verify.html?lang=${l}` } }, 'primary')]] } });
+  }
+  await setState(user.id, 'w_uid');
+  return send(chat, t(l, 'sendUid'));
+}
 exports.handler = async (event) => {
   if (event.headers['x-telegram-bot-api-secret-token'] !== process.env.WEBHOOK_SECRET) return { statusCode: 401 };
   try {
