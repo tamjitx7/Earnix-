@@ -272,7 +272,7 @@ async function textView(c, mid, lang, key) {
 async function settings(c, mid, g) {
   if (!g) {
     return show(c, mid, '{{lock}} Settings\n\nPick a group:', [
-      [btn(GROUPS.gen[0], 'a:s:gen')], [btn(GROUPS.wd[0], 'a:s:wd')], [btn(GROUPS.ref[0], 'a:s:ref')], [btn(GROUPS.ads[0], 'a:s:ads')], [btn(GROUPS.live[0], 'a:s:live')], [btn(GROUPS.sec[0], 'a:s:sec')], [btn(GROUPS.spam[0], 'a:s:spam')], BACK]);
+      [btn(GROUPS.gen[0], 'a:s:gen')], [btn(GROUPS.wd[0], 'a:s:wd')], [btn(GROUPS.ref[0], 'a:s:ref')], [btn(GROUPS.ads[0], 'a:s:ads')], [btn(GROUPS.live[0], 'a:s:live')], [btn(GROUPS.story[0], 'a:s:story')],, [btn(GROUPS.sec[0], 'a:s:sec')], [btn(GROUPS.spam[0], 'a:s:spam')], BACK]);
   }
   const [title, keys, togs] = GROUPS[g];
   const val = (k) => S(k) ?? DEFV[k] ?? '-';
