@@ -7,6 +7,9 @@ keep_vars = true
 [placement]
 region = "aws:ap-northeast-2"
 
+[ai]
+binding = "AI"
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
