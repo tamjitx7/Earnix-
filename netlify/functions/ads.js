@@ -274,6 +274,7 @@ async function cb(q, user, d) {
       });
       if (error || !tid) { await A(t(l, 'adLowAlert', { x: usd(tot) })); return intro(chat, user, mid); }
       await A();
+      await tr.fill('tasks', tid, d0.title); // sob bhasha-y auto translate (fail korleo order thik thake)
       if (c.auto) {
         await sb.rpc('resolve_order', { tid, approve: true });
         return show(chat, mid, t(l, 'adApproved', { id: tid, title: d0.title }), [[btn(t(l, 'adMyBtn'), 'ad:my')]]);
