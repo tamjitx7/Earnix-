@@ -1,4 +1,4 @@
-const FUNCS = ['bot', 'verify', 'go'];
+const FUNCS = ['bot', 'verify', 'go', 'story'];
 let mods;
 
 async function load(env) {
@@ -8,7 +8,8 @@ async function load(env) {
   mods = {
     bot: (await import('./netlify/functions/bot.js')).default,
     verify: (await import('./netlify/functions/verify.js')).default,
-    go: (await import('./netlify/functions/go.js')).default
+    go: (await import('./netlify/functions/go.js')).default,
+    story: (await import('./netlify/functions/story.js')).default
   };
   return mods;
 }
