@@ -216,6 +216,29 @@ Bondho: Settings → General → Withdrawals toggle.
 Pending list: Withdrawals → Pending. History ar CSV export ache.
 Admin notification e Flags dekhabe (fp / ip = sondehojonok device).`
   },
+    {
+    id: 'story', title: 'Withdraw story step',
+    body: `📸 WITHDRAW STORY STEP
+
+Withdraw er device verify er age user ke duto step korte hoy:
+1) Telegram name e [Earnix] add kora (bot live check kore, case matter kore na)
+2) Amader story share kora (button Telegram er story editor e video auto boshiye dey, user Post chape)
+Tarpor ✅ Verify. Name tag prottek withdraw e abar check hoy. Story ekbar korle hoyei jay.
+
+SETTINGS: Settings → Withdraw story step
+• Name tag (default Earnix, bracket chhara likho)
+• Story caption (max 200 akkhor)
+• Story media URL (khali/"-" dile https://tomar-site/story.mp4 use hoy)
+• Wait second (share chapar por koto second por Verify kaj kore, default 15)
+• Step ON/OFF
+• 🔄 Everyone must redo: shobar story step abar reset
+Wording: Edit texts → stIntro, stNoName ityadi.
+User card → 🔄 Reset story step: ek jon er reset.
+
+⚠️ Bot jane na user sotti story post korse kina (Telegram eta bot ke dey na). Bot shudhu jane user share button chepeche, kichu second gese, ar name e tag ache.
+Story video: repo te public/story.mp4 (ba admin theke URL).
+Purano Telegram app e share kaj kore na (7.8+ lage).`
+  },
   {
     id: 'dev', title: 'Device verify',
     body: `🔐 DEVICE VERIFICATION
