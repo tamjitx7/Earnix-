@@ -287,6 +287,7 @@ async function settings(c, mid, g) {
   if (g === 'ref') rows.push([btn('{{uptrend}} Referral payout preview', 'a:rtp', 'primary')]);
   if (g === 'ads') lines.push('\nCondition wording: Edit texts → adIntro');
   if (g === 'live') lines.push('\nIntro wording: Edit texts → lvIntro');
+  if (g === 'story') { lines.push('\nWording: Edit texts → stIntro'); rows.push([btn('🔄 Everyone must redo the story step', 'a:stra', 'danger')]); }
   if (g === 'sec') {
     lines.push(`Device check mode: ${MODES[S('device_mode') || 'token']}`);
     rows.push([btn('🔁 Change device mode', 'a:dm', 'primary')]);
