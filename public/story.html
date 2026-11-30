@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{font-family:system-ui,sans-serif;text-align:center;padding:48px 22px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}
+h2{margin:8px 0 6px}p{opacity:.75;line-height:1.5}
+button{font-size:18px;font-weight:600;padding:15px 30px;border:0;border-radius:14px;margin-top:22px;background:var(--tg-theme-button-color,#2481cc);color:var(--tg-theme-button-text-color,#fff)}
+button:disabled{opacity:.5}
+.i{font-size:60px}
+</style></head>
+<body>
+<div class="i">📸</div><h2 id="t"></h2><p id="d"></p><button id="b"></button><p id="m"></p>
+<script>
+const TX = {
+  en: { t: 'Share our story', d: 'Tap the button. Telegram opens the story editor with our video ready. Just tap Post.', b: 'Open story editor', ok: 'Post the story, then go back to the bot and tap Verify.', old: 'Please update Telegram to use this feature.', err: 'Something went wrong. Please try again.' },
+  ar: { t: 'شارك قصتنا', d: 'اضغط الزر. سيفتح تيليجرام محرر القصص مع الفيديو جاهزاً. اضغط نشر فقط.', b: 'فتح محرر القصص', ok: 'انشر القصة ثم عد إلى البوت واضغط تحقق.', old: 'يرجى تحديث تيليجرام لاستخدام هذه الميزة.', err: 'حدث خطأ. حاول مرة أخرى.' },
+  ru: { t: 'Поделитесь нашей историей', d: 'Нажмите кнопку. Telegram откроет редактор историй с готовым видео. Останется нажать «Опубликовать».', b: 'Открыть редактор историй', ok: 'Опубликуйте историю, затем вернитесь в бота и нажмите «Проверить».', old: 'Обновите Telegram, чтобы использовать эту функцию.', err: 'Что-то пошло не так. Попробуйте ещё раз.' }
+};
+(() => {
+  const tg = window.Telegram.WebApp; tg.ready(); tg.expand();
+  const L = TX[new URLSearchParams(location.search).get('lang')] || TX.en;
+  const $ = (id) => document.getElementById(id);
+  $('t').textContent = L.t; $('d').textContent = L.d; $('b').textContent = L.b;
+  $('b').onclick = async () => {
+    if (typeof tg.shareToStory !== 'function') { $('m').textContent = L.old; return; }
+    $('b').disabled = true;
+    try {
+      const r = await fetch('/.netlify/functions/story', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: tg.initData }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error('x');
+      const params = { text: j.text };
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.is_premium && j.link) params.widget_link = { url: j.link, name: 'Earnix' };
+      tg.shareToStory(j.media, params);
+      $('m').textContent = L.ok;
+    } catch (e) { $('m').textContent = L.err; }
+    $('b').disabled = false;
+  };
+})();
+</script></body></html>
