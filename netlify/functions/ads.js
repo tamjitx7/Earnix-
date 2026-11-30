@@ -194,8 +194,8 @@ async function depScreen(chat, user, mid) {
 
 async function myOrders(chat, user, mid) {
   const l = user.lang;
-  const { data } = await sb.from('tasks').select('id,title,status,completions,max_completions').eq('owner_id', user.id).order('id', { ascending: false }).limit(10);
-  const list = (data || []).map((tk) => `#${tk.id} ${cleanTitle(tk.title)}\n   ${stName(l, tk.status)} · ${tk.completions}/${tk.max_completions}`).join('\n\n');
+  const { data } = await sb.from('tasks').select('id,title,title_ar,title_ru,status,completions,max_completions').eq('owner_id', user.id).order('id', { ascending: false }).limit(10);
+  const list = (data || []).map((tk) => `#${tk.id} ${cleanTitle(locTitle(tk, l))}\n   ${stName(l, tk.status)} · ${tk.completions}/${tk.max_completions}`).join('\n\n');
   return show(chat, mid, data && data.length ? t(l, 'adMyTitle', { list }) : t(l, 'adMyEmpty'), [[btn(t(l, 'adBackBtn'), 'ad:home')]]);
 }
 
