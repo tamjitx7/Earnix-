@@ -1,7 +1,8 @@
 const C = require('./core');
-const { sb, tg, send, show, ack, btn, t, S, setState, cleanTitle, ADMINS, BOT_USERNAME, editRaw, countOf } = C;
+const { sb, tg, send, show, ack, btn, t, S, setState, cleanTitle, locTitle, ADMINS, BOT_USERNAME, editRaw, countOf } = C;
 const { T } = require('./i18n');
 const { fx } = require('./emoji');
+const tr = require('./tr');
 
 // ---------- Texts (Admin Panel → Edit texts e eigulo edit kora jay) ----------
 Object.assign(T, {
