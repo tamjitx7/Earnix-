@@ -1,6 +1,7 @@
 const C = require('./core');
 const ads = require('./ads'); // ads.js ar live.js notun text key gulo T te jog kore, tai KEYS er age load hobe
 const live = require('./live');
+const story = require('./story');
 const tr = require('./tr');
 const { sb, API, tg, send, sendRaw, show, btn, t, S, setSetting, setText, delText, hasText, rawText, fmt, dur, cleanTitle, setState, countOf, getGates, gateKb, parseTiers, refReward, DEFAULT_TIERS, creditReferral } = C;
 const { T, NAMES, LANGS } = require('./i18n');
@@ -43,6 +44,10 @@ const SET = {
   live_price: ['Live chat: price per session ($, taken from user balance)', 'num'],
   live_expire_hours: ['Live chat: auto-close after no activity (hours, 0 = never)', 'num'],
   live_rate_per_min: ['Live chat: max user messages per minute (0 = unlimited)', 'int0'],
+  story_tag: ['Story step: name tag users must add (without brackets, e.g. Earnix)', 'text'],
+  story_caption: ['Story step: caption written on the shared story (max 200 chars)', 'text'],
+  story_media: ['Story step: story video/photo URL (https). "-" = this site /story.mp4', 'text'],
+  story_wait: ['Story step: seconds to wait after sharing before Verify works', 'num'],
   spam_threshold: ['Spam: button/command presses allowed in the window', 'int'],
   spam_window_sec: ['Spam: window length (seconds)', 'num'],
   spam_ladder: ['Spam: mute ladder in minutes (e.g. 1,3,5,30)', 'list'],
@@ -71,6 +76,7 @@ const GROUPS = {
   ref: ['{{follow}} Referral', ['ref_reward', 'ref_tiers', 'ref_spam_max', 'ref_spam_minutes'], []],
   ads: ['{{rocket}} Add Task & Deposit', ['ad_min_balance', 'ad_price', 'ad_reward', 'ad_min_qty', 'ad_max_qty', 'dep_min', 'dep_wallet', 'dep_network'], ['ads_enabled', 'ad_auto_approve']],
   live: ['{{chat}} Live chat', ['live_price', 'live_expire_hours', 'live_rate_per_min'], ['live_enabled']],
+  story: ['{{announce}} Withdraw story step', ['story_tag', 'story_caption', 'story_media', 'story_wait'], ['story_required']],
   sec: ['{{lock}} Device security', [], []],
   spam: ['{{stop}} Anti-spam', ['spam_threshold', 'spam_window_sec', 'spam_ladder', 'spam_decay_hours'], []]
 };
@@ -83,7 +89,8 @@ const TOG = {
   task_click_required: ['Task link-click required', 'on'],
   ads_enabled: ['Add Task feature', 'on'],
   ad_auto_approve: ['Auto-approve user orders', 'off'],
-  live_enabled: ['Live chat feature', 'on']
+  live_enabled: ['Live chat feature', 'on'],
+  story_required: ['Story step before withdraw', 'on']
 };
 const MODES = { off: 'OFF (no device check)', token: 'TOKEN (one device/app = one account, recommended)', strict: 'STRICT (token + fingerprint, may block identical phones)' };
 
