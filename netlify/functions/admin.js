@@ -526,6 +526,7 @@ async function input(m, user) {
       const { data: tk, error } = await sb.from('tasks').insert({ type: d.type, title: d.title, link: d.link, chat_id: d.chat_id || null, reward: r, reset_hours: d.type === 'channel' ? 0 : null }).select().single();
       await done();
       if (error) return bad(error.message);
+      await tr.fill('tasks', tk.id, d.title);
       return taskCard(c, null, tk.id);
     }
     case 'a_te': {
@@ -551,6 +552,7 @@ async function input(m, user) {
       const { data: g, error } = await sb.from('gates').insert({ slot: 'other', title: d.title, link: d.link, chat_id: text === '-' ? null : text, active: true, sort: 10 }).select().single();
       await done();
       if (error) return bad(error.message);
+      await tr.fill('gates', g.id, d.title);
       return gateCard(c, null, g.id);
     }
     case 'a_ge': {
