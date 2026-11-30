@@ -200,7 +200,7 @@ async function myOrders(chat, user, mid) {
 }
 
 const orderText = (tk) =>
-  `{{rocket}} Order #${tk.id}\n{{profile}} Owner: ${tk.owner_id}\nType: ${tk.type}\nTitle: ${tk.title}\nLink: ${tk.link}\nChannel: ${tk.chat_id || '-'}\nCompletions: ${tk.completions}/${tk.max_completions}\nPrice: $${usd(tk.unit_price)} · Worker reward: $${usd(tk.reward)}\nEscrow: $${usd(tk.unit_price * tk.max_completions)}\nStatus: ${tk.status}`;
+  `{{rocket}} Order #${tk.id}\n{{profile}} Owner: ${tk.owner_id}\nType: ${tk.type}\nTitle: ${tk.title}\nAR: ${tk.title_ar || '-'} · RU: ${tk.title_ru || '-'}\nLink: ${tk.link}\nChannel: ${tk.chat_id || '-'}\nCompletions: ${tk.completions}/${tk.max_completions}\nPrice: $${usd(tk.unit_price)} · Worker reward: $${usd(tk.reward)}\nEscrow: $${usd(tk.unit_price * tk.max_completions)}\nStatus: ${tk.status}`;
 const orderRow = (id, hasChan) => [
   [btn('{{verified}} Approve', `a:oda:${id}`, 'success'), btn('{{cancel}} Reject (refund)', `a:odr:${id}`, 'danger')],
   ...(hasChan ? [[btn('🧪 Test channel access', `a:odt:${id}`)]] : [])
