@@ -135,7 +135,7 @@ async function taskCard(c, mid, id) {
   const rows = [
     [btn(tk.active ? '⏸ Turn off' : '▶️ Turn on', `a:tt:${id}`, tk.active ? undefined : 'success')],
     [btn('✏️ Title EN', `a:te:title:${id}`), btn('✏️ AR', `a:te:title_ar:${id}`), btn('✏️ RU', `a:te:title_ru:${id}`)],
-    [btn('{{pin}} Link', `a:te:link:${id}`)],
+    [btn('{{pin}} Link', `a:te:link:${id}`), btn('🌐 Auto-translate', `a:ttr:${id}`)],
     [btn('{{money}} Reward', `a:te:reward:${id}`), btn('{{time}} Reset', `a:te:reset_hours:${id}`)],
     ...(tk.type === 'channel' ? [[btn('{{telegram}} Channel', `a:te:chat_id:${id}`)]] : []),
     [btn('{{trash}} Delete', `a:td:${id}`, 'danger')],
@@ -163,7 +163,7 @@ async function gateCard(c, mid, id) {
     [
       [btn(g.active ? '⏸ Turn off' : '▶️ Turn on', `a:gg:${id}`, g.active ? undefined : 'success')],
       [btn('✏️ Title EN', `a:ge:title:${id}`), btn('✏️ AR', `a:ge:title_ar:${id}`), btn('✏️ RU', `a:ge:title_ru:${id}`)],
-      [btn('{{pin}} Link', `a:ge:link:${id}`)],
+      [btn('{{pin}} Link', `a:ge:link:${id}`), btn('🌐 Auto-translate', `a:gtr:${id}`)],
       [btn('{{telegram}} Chat ID', `a:ge:chat_id:${id}`), btn('🧪 Test', `a:gt:${id}`, 'primary')],
       [btn('{{trash}} Delete', `a:gd:${id}`, 'danger')],
       [btn('⬅️ Back', 'a:g')]
