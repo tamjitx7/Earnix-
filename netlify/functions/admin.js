@@ -329,6 +329,13 @@ async function cb(q, user, path) {
     case 'ta': return show(c, mid, '{{tasks}} New task\n\nChoose the type:', [
       [btn('{{telegram}} Join channel (auto-verified)', 'a:tat:channel')], [btn('{{pin}} Link / X / post (link click verified)', 'a:tat:post')], [btn('{{rocket}} Start bot (link click verified)', 'a:tat:bot')], [btn('⬅️ Back', 'a:t')]]);
     case 'tat': return ask('a_t_title', { type: a1 }, '✏️ Send the task title (e.g. Follow our X)\n\nAn emoji is added automatically from the title.');
+    case 'ttr': case 'gtr': {
+      const table = sec === 'ttr' ? 'tasks' : 'gates';
+      const { data: row } = await sb.from(table).select('title').eq('id', Number(a1)).single();
+      const r = await tr.fill(table, Number(a1), row.title);
+      if (!r) await send(c, '{{warn}} Auto-translate is not available. Check that the AI binding is in wrangler.toml and the deploy finished.');
+      return sec === 'ttr' ? taskCard(c, mid, Number(a1)) : gateCard(c, mid, Number(a1));
+    }
     case 'tt': {
       const { data: tk } = await sb.from('tasks').select('active').eq('id', Number(a1)).single();
       await sb.from('tasks').update({ active: !tk.active }).eq('id', Number(a1));
