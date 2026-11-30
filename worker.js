@@ -19,6 +19,7 @@ export default {
     const m = url.pathname.match(/^\/\.netlify\/functions\/(\w+)$/);
     if (!m || !FUNCS.includes(m[1])) return new Response('Not found', { status: 404 });
 
+    if (env.AI) globalThis.__AI = env.AI; // Workers AI (auto-translate) er jonno
     const fn = (await load(env))[m[1]];
     const headers = Object.fromEntries(request.headers);
     headers['x-nf-client-connection-ip'] = headers['cf-connecting-ip'] || '';
