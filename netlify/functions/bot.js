@@ -5,6 +5,7 @@ const { T, NAMES, LANGS } = require('./i18n');
 const admin = require('./admin');
 const ads = require('./ads');
 const live = require('./live');
+const story = require('./story');
 
 const nm = (u) => u.first_name || u.username || 'friend';
 const esc = (s) => String(s).replace(/\{\{/g, '{\u200b{');
