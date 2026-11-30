@@ -195,6 +195,7 @@ async function userCard(c, mid, uid) {
       [btn(u.banned ? '{{verified}} Unban' : '{{stop}} Ban', `a:ubn:${uid}`, u.banned ? 'success' : 'danger'), btn('🔄 Reset device', `a:ur:${uid}`)],
       [btn('{{letter}} Message user', `a:um:${uid}`), btn('{{warn}} Duplicates', `a:udup:${uid}`)],
       [btn('🔊 Unmute / clear strikes', `a:uun:${uid}`), btn('🔄 Reset tasks', `a:utr:${uid}`)],
+      [btn('🔄 Reset story step', `a:usr:${uid}`)],
       ...(u.ref_spam ? [[btn('{{verified}} Approve referral (not spam)', `a:rsp:${uid}`, 'success')]] : []),
       [btn('⬅️ Back', 'a:u')]
     ]);
@@ -327,6 +328,7 @@ async function cb(q, user, path) {
   // Deposits (dp*) ar user orders (od*) ads.js e, Live chat (lc*) live.js e
   if (/^(dp[a-z]?|od[a-z]?)$/.test(sec)) return ads.adminCb(q, user, sec, a1, a2);
   if (/^lc[a-z]?$/.test(sec)) return live.adminCb(q, user, sec, a1);
+  if (/^(usr|stra|strd)$/.test(sec)) return story.adminCb(q, user, sec, a1);
 
   switch (sec) {
     case 'home': case 'x': await setState(user.id, null); return home(c, mid);
