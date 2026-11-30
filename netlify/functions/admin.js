@@ -1,6 +1,7 @@
 const C = require('./core');
 const ads = require('./ads'); // ads.js ar live.js notun text key gulo T te jog kore, tai KEYS er age load hobe
 const live = require('./live');
+const tr = require('./tr');
 const { sb, API, tg, send, sendRaw, show, btn, t, S, setSetting, setText, delText, hasText, rawText, fmt, dur, cleanTitle, setState, countOf, getGates, gateKb, parseTiers, refReward, DEFAULT_TIERS, creditReferral } = C;
 const { T, NAMES, LANGS } = require('./i18n');
 const { taskIcon, slotIcon } = require('./emoji');
